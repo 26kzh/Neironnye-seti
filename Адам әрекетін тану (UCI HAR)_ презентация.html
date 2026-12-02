@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Смартфон датчиктері бойынша адам әрекетін тану</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#14182b;--mu:#5b6280;--ac:#4f46e5;--g:#16a34a;--o:#ea580c;--r:#dc2626;--bd:#dfe2ee;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1020;--card:#181b32;--tx:#eef0ff;--mu:#9aa1c7;--ac:#8b85ff;--g:#4ade80;--o:#fb923c;--r:#f87171;--bd:#2b2f52;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1020;--card:#181b32;--tx:#eef0ff;--mu:#9aa1c7;--ac:#8b85ff;--g:#4ade80;--o:#fb923c;--r:#f87171;--bd:#2b2f52;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+.slide{position:absolute;inset:0 0 56px;padding:4vh 6vw;display:none;flex-direction:column;justify-content:center;gap:2vh;overflow-y:auto}
+.slide.on{display:flex;animation:in .5s ease}
+@keyframes in{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(26px,5vw,52px);margin:0;line-height:1.15}
+h2{font-size:clamp(22px,3.6vw,38px);margin:0}
+p,li{font-size:clamp(15px,1.9vw,21px);line-height:1.5;color:var(--mu);margin:.2em 0}
+b{color:var(--tx)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px 20px}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:stretch}.row>*{flex:1 1 240px}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--bd);border-radius:14px}
+button{font:inherit;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+button.act,button:hover{background:var(--ac);color:#fff;border-color:var(--ac)}
+.tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--ac);color:#fff}
+.note{font-size:13px;color:var(--mu);font-style:italic}
+nav{position:fixed;left:0;right:0;bottom:0;height:calc(56px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);display:flex;align-items:center;justify-content:center;gap:14px;background:var(--card);border-top:1px solid var(--bd)}
+#dots{display:flex;gap:6px}#dots i{width:9px;height:9px;border-radius:50%;background:var(--bd)}#dots i.on{background:var(--ac)}
+.pill{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.box{padding:8px 12px;border-radius:10px;border:2px solid var(--bd);background:var(--card);font-size:14px;color:var(--tx);animation:pulse 4.2s infinite;animation-delay:calc(var(--i)*.6s)}
+.ar{color:var(--mu)}
+@keyframes pulse{0%,18%,100%{border-color:var(--bd);transform:none}8%{border-color:var(--ac);transform:translateY(-4px);background:var(--ac);color:#fff}}
+.bar{height:22px;border-radius:8px;background:var(--bd);position:relative;overflow:hidden}
+.bar>span{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ac);transition:width 1s ease;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-size:12px}
+.bar.t:after{content:"";position:absolute;left:90%;top:0;bottom:0;border-left:2px dashed var(--r)}
+.res{display:grid;grid-template-columns:150px 80px 1fr;gap:10px;align-items:center;margin:6px 0}
+.res label{font-size:14px;color:var(--tx)}
+input{font:inherit;width:100%;padding:6px 8px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;max-width:620px}
+.s{aspect-ratio:1;border-radius:50%;background:var(--bd);font-size:11px;display:flex;align-items:center;justify-content:center;color:#fff;transition:background .6s}
+.cm{display:grid;grid-template-columns:90px repeat(6,1fr);gap:3px;font-size:12px;max-width:560px;color:var(--tx)}
+.cm div{padding:6px 2px;text-align:center;border-radius:5px}
+.hot{animation:hot 1.4s infinite}@keyframes hot{50%{box-shadow:0 0 0 4px var(--o)}}
+</style>
+</head>
+<body>
+
+<section class="slide" id="s1">
+  <span class="tag">Нейрондық желілер · БӨЖ 13 · 10-тақырып</span>
+  <h1>Смартфон датчиктері бойынша<br>адам әрекетін тану</h1>
+  <p>Телефон белде тұр. Акселерометр мен гироскоптың шикі сигналдарынан нейрожелі адамның не істеп жатқанын табады.</p>
+  <div class="pill" id="acts"></div>
+  <p class="note">Топ мүшелері: ______________ · Нұсқа: (а) 1D-CNN + LSTM</p>
+</section>
+
+<section class="slide" id="s2">
+  <h2>1. Деректер: сигнал қалай көрінеді?</h2>
+  <p><b>UCI HAR</b>: 30 адам, 6 әрекет, әр терезе 9 канал × 128 қадам (2,56 сек). 7 352 train және 2 947 test терезесі.</p>
+  <div class="pill" id="sel"></div>
+  <canvas id="cv1" width="900" height="260"></canvas>
+  <p class="note">Анимация тек түсіндіру үшін сызылған иллюстрация. Нақты графиктер ноутбуктегі нақты UCI деректерінен алынады.</p>
+</section>
+
+<section class="slide" id="s3">
+  <h2>2. Ұзын сигнал → терезелерге бөлу</h2>
+  <p>Сигнал 128 қадамдық терезелерге кесіледі, көршілері <b>50% қабаттасады</b>. Әр терезеге бір әрекет белгіленеді.</p>
+  <canvas id="cv2" width="900" height="200"></canvas>
+  <p>Терезелер саны: <b id="wc">0</b></p>
+</section>
+
+<section class="slide" id="s4">
+  <h2>3. Адамдар бойынша бөлу</h2>
+  <p>Бір адамның көрші терезелері бір-біріне өте ұқсас. Терезелерді кездейсоқ араластырсақ, модель валидацияда «таныс» адамды көріп, дәлдік жасанды жоғары болады (<b>data leakage</b>).</p>
+  <div class="pill"><button id="b1" class="act">Дұрыс: адамдар бойынша</button><button id="b2">Қате: терезелер кездейсоқ</button></div>
+  <div class="grid" id="subj"></div>
+  <p><span style="color:var(--ac)">●</span> train 17 &nbsp; <span style="color:var(--o)">●</span> val 4 &nbsp; <span style="color:var(--g)">●</span> test 9 (test адамдары басқа)</p>
+</section>
+
+<section class="slide" id="s5">
+  <h2>4. Үш модель және baseline</h2>
+  <div class="card"><b>1D-CNN</b><div class="flow"><span class="box" style="--i:0">Сигнал 128×9</span><span class="ar">→</span><span class="box" style="--i:1">Conv1D + Pool</span><span class="ar">→</span><span class="box" style="--i:2">Conv1D + Pool</span><span class="ar">→</span><span class="box" style="--i:3">GlobalAvgPool</span><span class="ar">→</span><span class="box" style="--i:4">Softmax (6)</span></div></div>
+  <div class="card"><b>LSTM</b><div class="flow"><span class="box" style="--i:0">Сигнал 128×9</span><span class="ar">→</span><span class="box" style="--i:1">LSTM 64</span><span class="ar">→</span><span class="box" style="--i:2">LSTM 64</span><span class="ar">→</span><span class="box" style="--i:3">Dense</span><span class="ar">→</span><span class="box" style="--i:4">Softmax (6)</span></div></div>
+  <div class="card"><b>CNN-LSTM</b><div class="flow"><span class="box" style="--i:0">Сигнал 128×9</span><span class="ar">→</span><span class="box" style="--i:1">Conv1D + Pool</span><span class="ar">→</span><span class="box" style="--i:2">LSTM 64</span><span class="ar">→</span><span class="box" style="--i:3">Dense</span><span class="ar">→</span><span class="box" style="--i:4">Softmax (6)</span></div></div>
+  <p><b>Baseline:</b> RandomForest, қолмен жасалған 561 белгі. Callback-тер: EarlyStopping, ModelCheckpoint, өз TrainingMonitor.</p>
+</section>
+
+<section class="slide" id="s6">
+  <h2>5. Нәтижелер (test accuracy, %)</h2>
+  <p>Ноутбуктен шыққан нақты мәндерді жазыңыз, бағандар анимациямен өседі. Қызыл сызық: мақсат 90%.</p>
+  <div id="res"></div>
+  <p class="note">Алғашында бос. Мәндерді ойдан қоспаңыз, тек ноутбук шығарған санды енгізіңіз.</p>
+</section>
+
+<section class="slide" id="s7">
+  <h2>6. Талдау және қорытынды</h2>
+  <div class="row">
+    <div>
+      <p>Confusion matrix схемасы: <b>SITTING</b> пен <b>STANDING</b> ұяшықтары жиі шатасады.</p>
+      <div class="cm" id="cm"></div>
+    </div>
+    <div class="card">
+      <p><b>Неге шатасады?</b> Екеуінде де қозғалыс жоқ, гироскоп нөлге жақын. Айырмашылық тек телефонның еңкеюінде (гравитация бағыты), ол өте нәзік. LAYING-те гравитация осі басқа, сондықтан оңай ажыратылады.</p>
+      <p><b>Қорытынды:</b> ең жақсы модель ______, test acc = ____ %.</p>
+      <p><b>Жетілдіру жолдары:</b> 1) деректі аугментациялау; 2) Attention немесе Transformer қабаты.</p>
+    </div>
+  </div>
+</section>
+
+<nav><button id="pv">←</button><div id="dots"></div><button id="nx">→</button></nav>
+
+<script>
+const ACT=["Жүру","Баспалдақпен көтерілу","Баспалдақпен түсу","Отыру","Тұру","Жату"];
+const $=id=>document.getElementById(id);
+const slides=[...document.querySelectorAll(".slide")];
+let cur=0;
+function go(n){
+  cur=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,i)=>s.classList.toggle("on",i===cur));
+  [...$("dots").children].forEach((d,i)=>d.classList.toggle("on",i===cur));
+  try{history.replaceState(null,"","#s"+(cur+1))}catch(e){}
+  if(cur===5)animBars();
+}
+slides.forEach(()=>$("dots").appendChild(document.createElement("i")));
+$("pv").onclick=()=>go(cur-1);$("nx").onclick=()=>go(cur+1);
+addEventListener("keydown",e=>{if(["ArrowRight"," ","PageDown"].includes(e.key))go(cur+1);if(["ArrowLeft","PageUp"].includes(e.key))go(cur-1)});
+addEventListener("hashchange",()=>{const m=/^#s(\d+)$/.exec(location.hash);if(m)go(+m[1]-1)});
+
+// Slide 1 chips
+ACT.forEach(a=>{const s=document.createElement("span");s.className="tag";s.style.background="var(--card)";s.style.color="var(--tx)";s.style.border="1px solid var(--bd)";s.textContent=a;$("acts").appendChild(s)});
+
+// Slide 2: animated signal illustration
+const P=[{f:2,a:1,n:.05,g:[0,.3,0]},{f:1.6,a:1.4,n:.07,g:[0,.3,.2]},{f:2.6,a:1.7,n:.1,g:[0,.3,-.2]},{f:0,a:0,n:.015,g:[.2,.7,.4]},{f:0,a:0,n:.015,g:[0,.95,.1]},{f:0,a:0,n:.015,g:[.9,.1,.1]}];
+let act=0,t=0;
+ACT.forEach((a,i)=>{const b=document.createElement("button");b.textContent=a;if(!i)b.className="act";b.onclick=()=>{act=i;[...$("sel").children].forEach((x,j)=>x.classList.toggle("act",j===i))};$("sel").appendChild(b)});
+const c1=$("cv1"),x1=c1.getContext("2d");
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+function draw1(){
+  const W=c1.width,H=c1.height,p=P[act];x1.clearRect(0,0,W,H);
+  x1.strokeStyle=css("--bd");x1.beginPath();x1.moveTo(0,H/2);x1.lineTo(W,H/2);x1.stroke();
+  const cols=[css("--ac"),css("--o"),css("--g")];
+  for(let k=0;k<3;k++){x1.strokeStyle=cols[k];x1.lineWidth=2;x1.beginPath();
+    for(let x=0;x<W;x+=3){const u=(x+t)/W*12;
+      const y=H/2-(p.g[k]*H*.3+Math.sin(u*p.f*(1+k*.35)+k)*p.a*H*.18*(k===1?1.2:.8)+Math.sin(x*.9+k*5+t*.05)*p.n*H*.3);
+      x?x1.lineTo(x,y):x1.moveTo(x,y)}x1.stroke()}
+  x1.fillStyle=css("--mu");x1.font="14px system-ui";x1.fillText("x (көк)  y (қызғылт сары)  z (жасыл)  ·  "+ACT[act],12,20);
+  t+=3;
+}
+// Slide 3: sliding windows
+const c2=$("cv2"),x2=c2.getContext("2d");let wp=0;
+function draw2(){
+  const W=c2.width,H=c2.height;x2.clearRect(0,0,W,H);
+  x2.strokeStyle=css("--mu");x2.lineWidth=1.5;x2.beginPath();
+  for(let x=0;x<W;x++){const y=H/2+Math.sin(x*.045)*40+Math.sin(x*.13)*14;x?x2.lineTo(x,y):x2.moveTo(x,y)}x2.stroke();
+  const w=240,step=w/2,n=Math.floor((W-w)/step)+1,k=Math.floor(wp)%(n+1);
+  for(let i=0;i<k;i++){x2.fillStyle=(i%2?css("--o"):css("--ac"))+"";x2.globalAlpha=.18;x2.fillRect(i*step,i%2?H/2:10,w,H/2-10);x2.globalAlpha=1}
+  $("wc").textContent=k;wp+=.035;
+}
+// Slide 4: subjects
+const subj=$("subj");const roles=[];for(let i=1;i<=30;i++)roles.push(i<=17?"tr":i<=21?"va":"te");
+const colr={tr:"var(--ac)",va:"var(--o)",te:"var(--g)"};
+const dots=roles.map((r,i)=>{const d=document.createElement("div");d.className="s";d.textContent=i+1;subj.appendChild(d);return d});
+function paint(leak){dots.forEach((d,i)=>{const r=roles[i];
+  d.style.background=(leak&&r!=="te")?`linear-gradient(90deg,var(--ac) 50%,var(--o) 50%)`:colr[r]})}
+paint(false);
+$("b1").onclick=()=>{paint(false);$("b1").classList.add("act");$("b2").classList.remove("act")};
+$("b2").onclick=()=>{paint(true);$("b2").classList.add("act");$("b1").classList.remove("act")};
+// Slide 6: results
+const R=[["RF baseline (561 белгі)"],["1D-CNN"],["LSTM"],["CNN-LSTM"]];
+R.forEach((r,i)=>{const d=document.createElement("div");d.className="res";
+  d.innerHTML=`<label>${r[0]}</label><input type="number" min="0" max="100" step="0.01" placeholder="%" data-i="${i}"><div class="bar t"><span id="bar${i}"></span></div>`;$("res").appendChild(d)});
+document.querySelectorAll("#res input").forEach(inp=>inp.oninput=animBars);
+function animBars(){document.querySelectorAll("#res input").forEach(inp=>{
+  const v=Math.max(0,Math.min(100,parseFloat(inp.value)||0)),b=$("bar"+inp.dataset.i);
+  b.style.width=v+"%";b.textContent=v?v.toFixed(1)+"%":""})}
+// Slide 7: confusion schematic
+const cm=$("cm");cm.appendChild(document.createElement("div"));
+const sh=["Жүру","Көт.","Түс.","Оты.","Тұру","Жату"];
+sh.forEach(s=>{const d=document.createElement("div");d.textContent=s;cm.appendChild(d)});
+for(let i=0;i<6;i++){const l=document.createElement("div");l.textContent=sh[i];cm.appendChild(l);
+  for(let j=0;j<6;j++){const d=document.createElement("div");const diag=i===j,hot=(i===3&&j===4)||(i===4&&j===3);
+    d.style.background=diag?"var(--ac)":hot?"var(--o)":"var(--bd)";d.style.opacity=diag?1:hot?1:.5;d.textContent=diag?"✓":hot?"?":"";
+    d.style.color="#fff";if(hot)d.className="hot";cm.appendChild(d)}}
+setInterval(()=>{if(cur===1)draw1();if(cur===2)draw2()},40);
+const m=/^#s(\d+)$/.exec(location.hash);go(m?+m[1]-1:0);
+</script>
+</body>
+</html>
